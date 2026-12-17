@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace RichId\DesignCustomizationBundle\Infrastructure\Cache;
 
+use RichId\CacheBundle\Domain\Cache\CacheKey;
 use RichId\DesignCustomizationBundle\Infrastructure\Repository\CustomFontRepository;
 use Symfony\Contracts\Cache\CacheInterface;
 use Symfony\Contracts\Cache\ItemInterface;
@@ -29,7 +30,7 @@ class CustomFontCache
     public function getCustomFonts(): array
     {
         return $this->cache->get(
-            self::CACHE_KEY,
+            CacheKey::escape(self::CACHE_KEY),
             function (ItemInterface $item) {
                 $item->expiresAfter(new \DateInterval(self::CACHE_LIFETIME));
 
@@ -47,7 +48,7 @@ class CustomFontCache
 
     public function clearCache(): void
     {
-        $this->cache->delete(self::CACHE_KEY);
+        $this->cache->delete(CacheKey::escape(self::CACHE_KEY));
     }
 
     /** @return array<string, string> */

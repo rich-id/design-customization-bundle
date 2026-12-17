@@ -1,0 +1,11 @@
+parameters:
+	ignoreErrors:
+		-
+			message: "#^Cannot cast array\\|bool\\|float\\|int\\|string\\|UnitEnum\\|null to string\\.$#"
+			count: 1
+			path: src/Infrastructure/Adapter/GetParameter.php
+
+		-
+			message: "#^Parameter \\#1 \\.\\.\\.\\$arrays of function array_merge expects array, mixed given\\.$#"
+			count: 1
+			path: src/Infrastructure/DependencyInjection/RichIdDesignCustomizationExtension.php

@@ -21,6 +21,7 @@
         "php": "^8.1",
         "doctrine/migrations": "^3.0",
         "doctrine/orm": "^2.7 || ^3.0",
+        "rich-id/cache-bundle": "^0.3.1",
         "richcongress/bundle-toolbox": "^2.0",
         "symfony/cache": "^6.0 || ^7.0",
         "symfony/routing": "^6.0 || ^7.0",
@@ -30,6 +31,7 @@
     },
     "require-dev": {
         "doctrine/doctrine-bundle": "^2.0",
+        "phpstan/extension-installer": "^1.4",
         "phpunit/phpunit": "^9.5",
         "richcongress/static-analysis": "^0.2",
         "richcongress/test-suite": "^0.2",
@@ -49,7 +51,8 @@
         "discard-changes": true,
         "sort-packages": true,
         "allow-plugins": {
-            "dealerdirect/phpcodesniffer-composer-installer": true
+            "dealerdirect/phpcodesniffer-composer-installer": true,
+            "phpstan/extension-installer": true
         }
     },
     "scripts": {
